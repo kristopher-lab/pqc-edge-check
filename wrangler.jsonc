@@ -1,0 +1,28 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	// No "account_id" field by design - this file is account-agnostic. `wrangler dev`/`deploy`
+	// resolve the account interactively (or via CLOUDFLARE_ACCOUNT_ID) rather than hardcoding one.
+	"name": "pqc-origin-check",
+	"main": "src/index.ts",
+	"compatibility_date": "2026-11-25",
+	"compatibility_flags": ["nodejs_compat"],
+	"workers_dev": true,
+
+	// Deliberately NO bindings of any kind (no KV, D1, R2, Durable Objects, Queues). This Worker
+	// is a pure request/response pass-through by design - see README.md's "Zero data retention"
+	// section. The only binding would be a binding that *could* persist something, so the
+	// simplest way to guarantee nothing is retained is to never declare one.
+	//
+	// RADAR_API_TOKEN is the one credential this Worker holds (set via `wrangler secret put
+	// RADAR_API_TOKEN`), scoped to Cloudflare's own Radar "Post-Quantum TLS support" check - not
+	// the customer's token, which is supplied per-request by the caller and never stored. See
+	// src/radar-pqc.ts.
+
+	// Observability is on, but see src/routes/api.ts - request/response bodies (which carry the
+	// customer's Account API Token) are never logged. Only route, status, and duration are
+	// implicitly captured by Workers Logs.
+	"observability": {
+		"enabled": true,
+		"head_sampling_rate": 1
+	}
+}

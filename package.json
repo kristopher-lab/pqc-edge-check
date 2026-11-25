@@ -1,0 +1,21 @@
+{
+  "name": "pqc-origin-check",
+  "private": true,
+  "type": "module",
+  "description": "Stateless Worker: lists a Cloudflare zone's DNS hostnames and checks each one's client→Cloudflare Post-Quantum TLS support via the Radar API. No storage, no bindings - information in, tests run, response out.",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "cf-typegen": "wrangler types",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "hono": "^4.12.28"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.0",
+    "vitest": "^4.1.11",
+    "wrangler": "^4.136.3"
+  }
+}
