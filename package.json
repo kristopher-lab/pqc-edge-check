@@ -1,5 +1,5 @@
 {
-  "name": "pqc-origin-check",
+  "name": "pqc-edge-check",
   "private": true,
   "type": "module",
   "description": "Stateless Worker: lists a Cloudflare zone's DNS hostnames and checks each one's client→Cloudflare Post-Quantum TLS support via the Radar API. No storage, no bindings - information in, tests run, response out.",

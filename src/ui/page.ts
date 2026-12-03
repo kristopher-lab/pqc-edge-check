@@ -18,7 +18,7 @@ const PAGE_HTML = "<!DOCTYPE html>" +
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>PQC Origin Check</title>
+<title>PQC Edge Check</title>
 <style>
   :root {
     --cf-orange: #f38020;
@@ -98,7 +98,7 @@ const PAGE_HTML = "<!DOCTYPE html>" +
 </head>
 <body>
 <main>
-  <h1>PQC Origin Check</h1>
+  <h1>PQC Edge Check</h1>
   <p class="subtitle">Client&rarr;Cloudflare Post-Quantum TLS check for a zone's hostnames, via Cloudflare Radar.</p>
 
   <div class="notice">
@@ -322,7 +322,7 @@ const PAGE_HTML = "<!DOCTYPE html>" +
     var url = URL.createObjectURL(blob);
     var a = document.createElement("a");
     a.href = url;
-    a.download = "pqc-origin-check-results.csv";
+    a.download = "pqc-edge-check-results.csv";
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);

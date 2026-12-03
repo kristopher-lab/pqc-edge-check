@@ -1,4 +1,4 @@
-# PQC Origin Check
+# PQC Edge Check
 
 A small, stateless Cloudflare Worker that:
 
@@ -98,9 +98,9 @@ npm run deploy
 A successful deploy prints the live URL, e.g.:
 
 ```
-Uploaded pqc-origin-check (…)
-Deployed pqc-origin-check triggers (…)
-  https://pqc-origin-check.<your-subdomain>.workers.dev
+Uploaded pqc-edge-check (…)
+Deployed pqc-edge-check triggers (…)
+  https://pqc-edge-check.<your-subdomain>.workers.dev
 ```
 
 That `workers.dev` URL is reachable immediately with no further setup - open it, and step through

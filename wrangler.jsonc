@@ -2,7 +2,7 @@
 	"$schema": "node_modules/wrangler/config-schema.json",
 	// No "account_id" field by design - this file is account-agnostic. `wrangler dev`/`deploy`
 	// resolve the account interactively (or via CLOUDFLARE_ACCOUNT_ID) rather than hardcoding one.
-	"name": "pqc-origin-check",
+	"name": "pqc-edge-check",
 	"main": "src/index.ts",
 	"compatibility_date": "2026-11-25",
 	"compatibility_flags": ["nodejs_compat"],
